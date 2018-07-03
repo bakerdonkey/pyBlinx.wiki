@@ -1,12 +1,15 @@
 ## Welcome to the wiki!
 
-Information here is speculative and subject to change as research progresses. Binary data snippets are in little endian.
+Information here is speculative and subject to change as research progresses. Binary data snippets are little endian.
 
 
 #### Definitions:
+__xbe__ - Xbox executable format. More info [here](http://xboxdevwiki.net/Xbe). This contains most of Blinx's asset data.
 
-Model - A 3d asset containing a set of vertices, adjacency (triangle) data, and other features. There are multiple model types.
+__Data Section__ - Sections of the xbe that (pretty much) only contain data.
 
-Simple Model - a model type with only vertices and adjacency data. Usually low-poly. Probably used for collision mesh in-game.
-
-Complex Model - a model type with vertices, adjacency data, and other data. Usually hi-poly. Probably used for actual object in-game.
+__Chunk__ - A region of a data section that contains vertices, adjacency (triangles), and other data. There seem to be different formats for chunks, but they all contain at least three distinct data fields:
+* __Header__ - a region containing pointers and floats. Some headers have an array of 32-byte strings with names of texture files in the `./Media` folder. This is likely metadata for the model in the chunk.
+* __Tripart List__ - Every model contains a list of one or more __triparts__. Has its own header that (sometimes) defines the number of triparts.
+  * __Tripart__ - A structure that defines a section of the model that shares a single texture. A tripart has a header and a list of __tristrips__. The header defines the number of tristrips.
+  * __Tristrip__ - A structure that has a short int defining its length and a list of short ints defining a [triangle strip](https://en.wikipedia.org/wiki/Triangle_strip).
