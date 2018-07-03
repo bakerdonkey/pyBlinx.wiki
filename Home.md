@@ -3,7 +3,7 @@
 Information here is speculative and subject to change as research progresses. Binary data snippets are little endian.
 
 
-#### Definitions:
+### Definitions:
 __xbe__ - Xbox executable format. More info [here](http://xboxdevwiki.net/Xbe). This contains most of Blinx's asset data.
 
 __Data Section__ - Sections of the xbe that (pretty much) only contain data.
