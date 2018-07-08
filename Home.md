@@ -8,7 +8,7 @@ __xbe__ - Xbox executable format. More info [here](http://xboxdevwiki.net/Xbe). 
 
 __Data Section__ - Sections of the xbe that only contain asset data.
 
-__Chunk__ - A region of data containing vertices, adjacency info (triangles), and metadata. There are different types of chunks, however all contain at least three distinct data fields:
+__Chunk__ - A region of data containing vertex data, triangle data, and metadata. There are different types of chunks, however all contain at least three distinct data fields:
 * __Tripart List__ - Every model contains a list of one or more __triparts__. Has its own header that (sometimes) defines the number of triparts.
   * __Tripart__ - A structure that defines a section of the model that shares a single texture. A tripart has a header and a list of __tristrips__. The header defines the number of tristrips.
   * __Tristrip__ - A structure that has a short int defining its length and a list of short ints defining a [triangle strip](https://en.wikipedia.org/wiki/Triangle_strip).
