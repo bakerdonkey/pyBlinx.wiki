@@ -4,4 +4,4 @@ The header is 16-bytes long. Bytes 0 - 6 are unknown. Offset 6 defines a short w
 
 Lists are composed of 16-byte lines, each containing 3 32-bit floats and a 32-bit delimiter. This fourth delimiting value is currently unknown. The three floats denote 3d coordinates for each vertex.
 
-The structure terminates with the escape symbol `0xff000000`
+The structure terminates with the escape symbol `0xff000000`.
