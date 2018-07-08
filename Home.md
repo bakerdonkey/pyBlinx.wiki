@@ -17,4 +17,5 @@ __Chunk__ - A region of data containing vertex data, triangle data, and metadata
   * __Vertex structure__- Three 4-byte floats and a 4-byte unknown value.
 
 * __Footer__ - Contains pointers and floats. This is likely metadata for the model in the chunk.
+
 __String list__ - a region of data with at list of 32-byte strings with names of texture files in the `./Media` folder. They also contain a pointer to the top of the list and a short defining the length of the list. All chunks following a string list with texture coordinates use the texture files defined in the list.
